@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Luzixs Up</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #111329;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 18px 15px 95px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 22px;
+}
+.logo { font-size: 25px; font-weight: 900; }
+.balance {
+  background: #292b50;
+  border: 1px solid #6552a5;
+  padding: 11px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+.banner {
+  background: linear-gradient(130deg,#4928a5,#a32e9b,#ef477b);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 20px #a52aff66;
+}
+.banner h1 { font-size: 29px; margin: 0 0 10px; }
+.banner p { color: #eee; }
+h2 { font-size: 23px; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  min-height: 155px;
+  padding: 15px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #ffffff25;
+  cursor: pointer;
+}
+.card:active { transform: scale(.97); }
+.card .emoji { font-size: 43px; }
+.card h3 { margin: 12px 0 5px; font-size: 19px; }
+.card p { margin: 0; font-size: 12px; color: #ddd; }
+.purple { background: linear-gradient(145deg,#4930a3,#251d52); }
+.red { background: linear-gradient(145deg,#a72c55,#421b4e); }
+.blue { background: linear-gradient(145deg,#205c9e,#22234f); }
+.orange { background: linear-gradient(145deg,#b15b20,#4a254f); }
+.section { display: none; }
+.section.active { display: block; }
+.panel {
+  background: #252746;
+  padding: 18px;
+  border-radius: 18px;
+  margin: 14px 0;
+}
+button {
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  border-radius: 15px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(100deg,#7547e8,#c13ca8);
+  margin-top: 12px;
+}
+nav {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-around;
+  background: #292b50;
+  border: 1px solid #7560bb;
+  border-radius: 22px;
+  padding: 13px 3px;
+  box-shadow: 0 0 18px #7139bb55;
+}
+nav button {
+  background: transparent;
+  padding: 5px 2px;
+  margin: 0;
+  font-size: 11px;
+  width: 25%;
+}
+nav button.selected { color: #c5a3ff; }
+.small { color: #aaa; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✨ Luzixs Up</div>
+  <div class="balance">🪙 <span id="balance">0</span></div>
+</header>
+
+<div class="banner">
+  <h1>Добро пожаловать!</h1>
+  <p>Играй, открывай кейсы и собирай монеты в Luzixs Up.</p>
+  <b>🔥 Твоя игровая история начинается здесь!</b>
+</div>
+
+<div id="games" class="section active">
+  <h2>🎮 Игры</h2>
+  <div class="grid">
+    <div class="card orange" onclick="show('roulette')">
+      <span class="emoji">🎡</span>
+      <div><h3>Рулетка</h3><p>Бесплатно раз в 24 часа</p></div>
+    </div>
+    <div class="card blue" onclick="show('cases')">
+      <span class="emoji">🐮</span>
+      <div><h3>Коровка</h3><p>Скоро открытие</p></div>
+    </div>
+    <div class="card purple" onclick="show('cases')">
+      <span class="emoji">📦</span>
+      <div><h3>Кейсы</h3><p>От 100 монет</p></div>
+    </div>
+    <div class="card red" onclick="show('tasks')">
+      <span class="emoji">🎁</span>
+      <div><h3>Задания</h3><p>Получай награды</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="roulette" class="section">
+  <h2>🎡 Рулетка</h2>
+  <div class="panel">
+    <div style="font-size:65px;text-align:center">🎡</div>
+    <h3>Бесплатное вращение</h3>
+    <p>Одна попытка каждые 24 часа.</p>
+    <p class="small">Призы: 1, 3, 5, 10, 50 и 100 монет.</p>
+    <button onclick="alert('Рулетку подключим к серверу на следующем этапе!')">Крутить</button>
+  </div>
+</div>
+
+<div id="cases" class="section">
+  <h2>📦 Кейсы</h2>
+  <div class="panel">Маленький кейс — 100 🪙</div>
+  <div class="panel">Средний кейс — 500 🪙</div>
+  <div class="panel">Большой кейс — 1000 🪙</div>
+  <div class="panel">Мега-кейс — 5000 🪙</div>
+  <p class="small">Открытие кейсов подключим к игровому серверу.</p>
+</div>
+
+<div id="tasks" class="section">
+  <h2>🎁 Задания</h2>
+  <div class="panel">👥 Пригласи 15 друзей — 5 🪙</div>
+  <div class="panel">📢 Подпишись на канал — 5 🪙</div>
+  <div class="panel">🎵 TikTok — 30 🪙</div>
+  <p class="small">Награды будут начисляться после проверки.</p>
+</div>
+
+<div id="bonuses" class="section">
+  <h2>⭐ Магазин</h2>
+  <div class="panel">
+    <h3>Подарки Telegram</h3>
+    <p>Покупка за Telegram Stars.</p>
+    <p class="small">Каталог и реальные платежи подключим отдельно.</p>
+  </div>
+</div>
+
+<nav>
+  <button class="selected" onclick="show('games',this)">🎮 Игры</button>
+  <button onclick="show('cases',this)">📦 Кейсы</button>
+  <button onclick="show('tasks',this)">🎁 Задания</button>
+  <button onclick="show('bonuses',this)">⭐ Магазин</button>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+function show(id, button) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('selected'));
+  if (button) button.classList.add('selected');
+  else {
+    document.querySelectorAll('nav button').forEach(b => {
+      if (b.textContent.includes(id === 'cases' ? 'Кейсы' : id === 'tasks' ? 'Задания' : id === 'bonuses' ? 'Магазин' : 'Игры')) b.classList.add('selected');
+    });
+  }
+}
+</script>
+</body>
+</html>
+
